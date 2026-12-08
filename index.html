@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CGMI Davao | Christian Group Ministries Inc. Davao</title>
+  <meta name="description" content="CGMI Davao is a Christian church in Davao City, Philippines. Join Sunday worship 9:30 AM–12:00 noon at Katunggan Street, Bucana–Ecoland. Everyone is welcome.">
+  <meta name="theme-color" content="#FAF6EE">
+
+  <!-- TODO (placeholder): when the domain is chosen, add
+       <link rel="canonical" href="https://YOUR-DOMAIN/"> and og:url with the same URL. -->
+  <!-- Social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CGMI Davao | Christian Group Ministries Inc.">
+  <meta property="og:description" content="A caring family in Davao, growing as disciples of Jesus. Sunday worship 9:30 AM–12:00 noon in Bucana–Ecoland, Davao City.">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:site_name" content="CGMI Davao">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Favicon: simple cross mark -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%2324382E'/%3E%3Cpath%20d='M14%206h4v7h7v4h-7v9h-4v-9H7v-4h7z'%20fill='%23FAF6EE'/%3E%3C/svg%3E">
+
+  <!-- No web fonts on purpose: the audience is on low-end phones and slow data.
+       System fonts load instantly and cost 0 KB. -->
+
+  <style>
+    /* ============================================================
+       CGMI DAVAO LANDING PAGE
+       Single file, no build step, mobile-first.
+       Edit copy between <!-- EDIT --> markers only.
+       Palette: warm ivory & forest (see README).
+       ============================================================ */
+
+    :root {
+      color-scheme: light;
+      --canvas: #FAF6EE;
+      --surface: #FFFDF8;
+      --tint: #F1E9DA;
+      --line: #D8C9AE;
+      --ink: #24382E;
+      --ink-strong: #16261D;
+      --muted: #5F5B50;
+      --accent: #B98332;
+      --clay: #9C5435;
+      --on-dark: #F3ECDD;
+      --on-dark-muted: #C9C2B1;
+      --radius: 18px;
+      --shadow: 0 1px 2px rgba(36, 56, 46, .06), 0 10px 30px -18px rgba(36, 56, 46, .35);
+      --font-head: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif", "Droid Serif", serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --wrap: 1120px;
+      --pad: 1.25rem;
+      --section-y: 3.5rem;
+    }
+
+    @supports (padding: clamp(0px, 1vw, 2px)) {
+      :root {
+        --pad: clamp(1.25rem, 4vw, 2rem);
+        --section-y: clamp(3.5rem, 9vw, 6.5rem);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(64px + 2rem); }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 1.0625rem; /* 17px */
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: #E8D9B8; color: var(--ink); }
+
+    h1, h2, h3 {
+      font-family: var(--font-head);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+      margin: 0 0 .5em;
+      text-wrap: balance;
+    }
+
+    h1 { font-size: 2.1rem; font-size: clamp(2.1rem, 5.4vw, 3.4rem); letter-spacing: -.01em; }
+    h2 { font-size: 1.7rem; font-size: clamp(1.7rem, 3.6vw, 2.35rem); }
+
+    .section > .container > h2::after {
+      content: "";
+      display: block;
+      width: 2.25rem;
+      height: 2px;
+      margin-top: .85rem;
+      background: var(--accent);
+    }
+    h3 { font-size: 1.15rem; font-family: var(--font-body); font-weight: 600; line-height: 1.35; }
+
+    p { margin: 0 0 1em; text-wrap: pretty; }
+    a { color: var(--clay); text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    img, svg { max-width: 100%; }
+    address { font-style: normal; }
+
+    :focus-visible {
+      outline: 3px solid var(--clay);
+      outline-offset: 3px;
+    }
+
+    .section-dark :focus-visible {
+      outline-color: var(--on-dark);
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: -100px;
+      z-index: 100;
+      background: var(--ink);
+      color: var(--on-dark);
+      padding: .6rem 1rem;
+      border-radius: 8px;
+    }
+    .skip-link:focus { top: 1rem; color: var(--on-dark); }
+    main:focus-visible { outline: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--wrap);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--pad);
+      padding-right: var(--pad);
+    }
+
+    .section { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+    .section-alt { background: var(--tint); }
+
+    /* ---------- Header ---------- */
+
+    .site-header {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 246, 238, .97);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+      min-height: 64px;
+      max-width: var(--wrap);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--pad);
+      padding-right: var(--pad);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      min-width: 0;
+      text-decoration: none;
+      color: var(--ink);
+      min-height: 44px;
+    }
+    .brand:hover { color: var(--ink); }
+    .brand-logo { width: 48px; height: 48px; flex: none; }
+    .brand-logo img { display: block; width: 100%; height: 100%; }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+    .brand-text strong { font-size: 1.02rem; letter-spacing: .01em; }
+    .brand-text small { color: var(--muted); font-size: .8rem; letter-spacing: .02em; }
+
+    .site-nav { display: none; }
+
+    /* No-JS mobile menu */
+    .mobile-menu { position: relative; }
+    .mobile-menu summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .45rem .95rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: .95rem;
+      font-weight: 600;
+    }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu summary:hover, .mobile-menu[open] summary { background: var(--tint); }
+    .menu-ind::before {
+      content: "+";
+      margin-left: .45rem;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    .mobile-menu[open] .menu-ind::before { content: "–"; }
+    .mobile-menu nav {
+      position: absolute;
+      right: 0;
+      top: calc(100% + .5rem);
+      z-index: 60;
+      min-width: 190px;
+      max-height: calc(100vh - 6rem);
+      max-height: calc(100dvh - 6rem);
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: .4rem;
+    }
+    .mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+    .mobile-menu a {
+      display: block;
+      padding: .7rem .9rem;
+      border-radius: 8px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .mobile-menu a:hover { background: var(--tint); }
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .55rem .8rem;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+    .site-nav a:hover { background: var(--tint); }
+    .site-nav a[aria-current="location"], .mobile-menu a[aria-current="location"] { background: var(--tint); }
+    .site-nav a, .mobile-menu a, .footer-links a { transition: background-color .15s ease, color .15s ease; }
+
+    /* ---------- Buttons ---------- */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 48px;
+      padding: .8rem 1.25rem;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-family: var(--font-body);
+      font-size: .975rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .btn-primary { background: var(--ink); color: var(--canvas); }
+    .btn-primary:hover { background: var(--ink-strong); color: var(--canvas); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary:active { background: var(--ink-strong); }
+    .btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+    .btn-ghost:hover { background: var(--ink); color: var(--canvas); }
+    .btn-light { background: var(--on-dark); color: var(--ink); }
+    .btn-light:hover { background: #fff; color: var(--ink); }
+    .header-cta { display: none; min-height: 44px; padding: .6rem 1.1rem; }
+
+    /* ---------- Hero ---------- */
+
+    .hero { padding-top: 2.5rem; padding-top: clamp(2.5rem, 7vw, 5rem); padding-bottom: 0; }
+
+    .hero-grid {
+      display: grid;
+      grid-gap: 2.5rem;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 1rem;
+    }
+
+    .lede {
+      font-size: 1.05rem;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      max-width: 34ch;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-meta {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: .95rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      padding: clamp(1.4rem, 3vw, 2rem);
+      box-shadow: var(--shadow);
+    }
+
+    .service-label {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 0 0 .4rem;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+    .service-label svg { width: 18px; height: 18px; flex: none; }
+
+    .service-time {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+      color: var(--ink);
+      line-height: 1.2;
+      margin: 0 0 .2rem;
+    }
+    .service-place {
+      display: flex;
+      gap: .6rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+      margin: 0 0 1.25rem;
+      font-size: .95rem;
+    }
+    .service-place svg { width: 20px; height: 20px; flex: none; margin-top: .15rem; color: var(--clay); }
+    .service-card .btn { width: 100%; }
+
+    .welcome-band {
+      margin-top: 2.5rem;
+      margin-top: clamp(2.5rem, 6vw, 4rem);
+      border-top: 1px solid var(--line);
+      background: var(--tint);
+    }
+    .welcome-band p {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 1.3rem var(--pad);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .35rem 1.5rem;
+      text-align: center;
+      font-size: .92rem;
+      color: var(--ink);
+    }
+    .welcome-band .lang-label { color: var(--muted); font-size: .8rem; margin-right: .35rem; }
+
+    /* ---------- Section intros ---------- */
+
+    .section-lede { max-width: 56ch; margin-bottom: 1.75rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+
+    /* ---------- Cards ---------- */
+
+    .cards-grid {
+      display: grid;
+      grid-gap: 1rem;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    .cards-grid-auto { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: 0 1px 2px rgba(36, 56, 46, .05);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .card h3 { margin-bottom: .35rem; }
+    .card p { margin: 0; font-size: .97rem; }
+
+    @media (hover: hover) {
+      .card:hover {
+        border-color: #CDBC9C;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+    }
+    .card-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: .9rem;
+      border-radius: 12px;
+      background: var(--tint);
+      color: var(--clay);
+    }
+    .card-icon svg { width: 22px; height: 22px; }
+
+    /* ---------- Visit info strip ---------- */
+
+    .visit-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      padding: 1.4rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .visit-info h3 { margin-bottom: .25rem; }
+    .visit-info p { margin: 0; }
+
+    /* ---------- About / mission ---------- */
+
+    .narrow { max-width: 780px; }
+    .about-intro { max-width: 62ch; }
+
+    .about-logo {
+      display: block;
+      width: clamp(160px, 38vw, 220px);
+      height: auto;
+      margin-bottom: 1.75rem;
+    }
+
+    .mission {
+      margin: 1.75rem 0 1.5rem;
+      margin: clamp(1.75rem, 4vw, 2.5rem) 0 1.5rem;
+      padding: 1.5rem 1.6rem 1.4rem;
+      background: linear-gradient(90deg, rgba(185, 131, 50, .08), transparent 55%), var(--surface);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .mission p {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0 0 .75rem;
+    }
+    .mission footer {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+
+    .mission-plain {
+      font-size: .95rem;
+      max-width: 62ch;
+      margin: 0 0 1.5rem;
+    }
+    .mission-plain strong { color: var(--ink); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .chips li {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: .35rem .9rem;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    /* ---------- Give (dark band) ---------- */
+
+    .section-dark {
+      background: var(--ink);
+      color: var(--on-dark-muted);
+      box-shadow: inset 0 1px 0 rgba(185, 131, 50, .35);
+    }
+    .section-dark h2 { color: var(--on-dark); }
+    .section-dark a:not(.btn) { color: var(--on-dark); }
+    .section-dark a:not(.btn):hover { color: #fff; }
+    .section-dark .section-lede { color: var(--on-dark-muted); }
+    .give-note {
+      border: 1px solid rgba(243, 236, 221, .45);
+      background: rgba(243, 236, 221, .04);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      margin-top: 1.5rem;
+      max-width: 56ch;
+    }
+    .give-note p:last-child { margin-bottom: 0; }
+    .give-cta { margin-top: 1.5rem; }
+
+    /* ---------- Footer ---------- */
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--canvas), var(--tint));
+      padding-top: 2.5rem;
+      padding-top: clamp(2.5rem, 6vw, 4rem);
+      padding-bottom: 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-gap: 2rem;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-grid h2 { font-size: 1.75rem; }
+
+    .footer-logo { display: block; margin-bottom: 1rem; }
+    .footer-grid h3 {
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: .9rem;
+    }
+
+    .footer-links { list-style: none; margin: 0; padding: 0; }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 44px;
+      padding-top: .3rem;
+      padding-bottom: .3rem;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .footer-links a:hover { text-decoration-thickness: 2px; }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    .footer-meta p { margin: 0; max-width: 60ch; }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 479px) {
+      .hero-actions .btn { width: 100%; }
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid:not(.cards-grid-auto) { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 768px) {
+      .site-nav { display: block; }
+      .site-nav a { padding: .5rem .6rem; }
+      .mobile-menu { display: none; }
+    }
+
+    @media (max-width: 479px) {
+      .brand-text small { display: none; }
+    }
+
+    @media (min-width: 900px) {
+      .header-cta { display: inline-flex; }
+    }
+
+    @media (min-width: 768px) and (max-width: 959px) {
+      .service-card .btn { max-width: 22rem; }
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 3.5rem; }
+      .footer-grid { grid-template-columns: 1.4fr .8fr .8fr; }
+    }
+
+    @media (min-width: 1080px) {
+      .cards-grid:not(.cards-grid-auto) { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (max-height: 30rem) {
+      .site-header { position: static; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .btn:active { transform: none; }
+    }
+  </style>
+
+  <!-- Structured data for local search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    "name": "Christian Group Ministries Inc. Davao",
+    "alternateName": ["CGMI Davao", "Christian Group Ministries Inc."],
+    "description": "Christian church and ministry in Bucana–Ecoland, Davao City, Philippines. Sunday worship 9:30 AM–12:00 noon.",
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=7.0478059%2C125.6020975",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Katunggan Street, Bucana–Ecoland",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region",
+      "postalCode": "8000",
+      "addressCountry": "PH"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 7.0478059,
+      "longitude": 125.6020975
+    },
+    "sameAs": ["https://www.facebook.com/cgmidav/"],
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "09:30",
+      "closes": "12:00"
+    }]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="logo.svg" alt="" width="48" height="48">
+        </span>
+        <span class="brand-text">
+          <strong>CGMI Davao</strong>
+          <small>Christian Group Ministries Inc.</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#visit">Visit</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#ministries">Ministries</a></li>
+          <li><a href="#give">Give</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <details class="mobile-menu">
+        <summary>Menu<span class="menu-ind" aria-hidden="true"></span></summary>
+        <nav aria-label="Menu">
+          <ul>
+            <li><a href="#visit">Visit</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#ministries">Ministries</a></li>
+            <li><a href="#give">Give</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <a class="btn btn-primary header-cta" href="#visit">Plan your visit</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <!-- EDIT -->
+          <p class="eyebrow">CGMI Davao · Davao City</p>
+          <h1 id="hero-title">A caring church family in Davao City, growing as followers of Jesus.</h1>
+          <p class="lede">Whoever you are, you're welcome here. Join us for worship, Bible teaching, and genuine community.</p>
+          <p class="hero-meta">Sundays · 9:30 AM – 12:00 noon · Bucana–Ecoland, Davao City</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#visit">Plan your visit</a>
+            <a class="btn btn-ghost" href="https://m.me/cgmidav">
+              Message us on Messenger
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <!-- /EDIT -->
+        </div>
+
+        <aside class="service-card" aria-label="Service time and location">
+          <p class="service-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Sunday Worship
+          </p>
+          <p class="service-time">9:30 AM – 12:00&nbsp;noon</p>
+          <p class="service-place">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span>Katunggan Street, Bucana–Ecoland<br>Davao City, Philippines 8000</span>
+          </p>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=7.0478059%2C125.6020975">Get directions</a>
+        </aside>
+      </div>
+
+      <div class="welcome-band">
+        <p>
+          <span><span class="lang-label" lang="en">English</span>Welcome!</span>
+          <span lang="fil"><span class="lang-label" lang="en">Filipino</span>Tuloy po kayo!</span>
+          <span lang="ceb"><span class="lang-label" lang="en">Bisaya</span>Maayong pag-abot!</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= VISIT ================= -->
+    <section class="section" id="visit" aria-labelledby="visit-title">
+      <div class="container">
+        <h2 id="visit-title">Plan your visit</h2>
+        <p class="section-lede">First time joining us? Here's what you can expect on a Sunday morning.</p>
+
+        <div class="cards-grid">
+          <!-- EDIT -->
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5.5 5.5 0 0 0-8.8-4.1A5.5 5.5 0 0 0 3.2 8.6C3.2 13 12 21 12 21s8.8-8 8.8-12.4Z"/></svg>
+            </span>
+            <h3>Come as you are</h3>
+            <p>No dress code, no expectations. Wear what's comfortable and bring your questions.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M17.5 14.8c1.9.4 3 2 3 4.2"/></svg>
+            </span>
+            <h3>Kids are welcome</h3>
+            <p>Children are part of our church family, with a children's ministry during the service.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h5.5v17H6a2 2 0 0 0-2 2Z"/><path d="M20 19.5V6a2 2 0 0 0-2-2h-5.5v17H18a2 2 0 0 1 2 2Z"/></svg>
+            </span>
+            <h3>Worship and the Word</h3>
+            <p>Singing, prayer, and preaching from the Bible in English, Filipino, and Cebuano.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M4.9 5.9l2.1 2.1M3 13h3M18 13h3M17 8l2.1-2.1"/><path d="M12 21a8 8 0 0 1-8-8h16a8 8 0 0 1-8 8Z"/></svg>
+            </span>
+            <h3>No pressure</h3>
+            <p>You won't be put on the spot, and giving is always voluntary. Come, listen, and stay for time together.</p>
+          </article>
+          <!-- /EDIT -->
+        </div>
+
+        <div class="visit-info">
+          <div>
+            <h3>When and where</h3>
+            <p>Sundays, 9:30 AM – 12:00 noon · Katunggan Street, Bucana–Ecoland, Davao City, Philippines 8000</p>
+            <p style="font-size:.9rem;">Come a little early and we'll help you find your way.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=7.0478059%2C125.6020975">
+            Get directions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT / MISSION ================= -->
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="container narrow">
+        <img class="about-logo" src="logo.svg" alt="Christian Group Ministries Inc. Davao" width="220" height="220">
+        <h2 id="about-title">About us</h2>
+        <p class="about-intro">CGMI Davao is a Christian church and ministry in Bucana–Ecoland, Davao City. Every Sunday we gather to worship God, study His Word, and care for one another in the power of the Holy Spirit.</p>
+
+        <blockquote class="mission">
+          <p>"To actively take part in God's redemptive program through a caring discipleship ministries that will increasingly transform peoples and redeem cultures into Christ-likeness and by the power of the Holy Spirit until Christ comes again."</p>
+          <footer>Our mission statement</footer>
+        </blockquote>
+
+        <p class="mission-plain"><strong>In simple words:</strong> We join God's work of caring for people. We help each other become more like Jesus, by the power of the Holy Spirit, until He comes again.</p>
+
+        <ul class="chips" aria-label="Our values">
+          <li>Caring for people</li>
+          <li>Becoming like Jesus</li>
+          <li>Led by the Spirit</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= MINISTRIES ================= -->
+    <section class="section" id="ministries" aria-labelledby="ministries-title">
+      <div class="container">
+        <h2 id="ministries-title">Ministries</h2>
+        <p class="section-lede">Worship, discipleship, and service in Davao City.</p>
+
+        <div class="cards-grid cards-grid-auto">
+          <!-- EDIT -->
+          <article class="card">
+            <h3>Sunday worship</h3>
+            <p>A weekly gathering to worship God and hear His Word.</p>
+          </article>
+
+          <article class="card">
+            <h3>Caring discipleship</h3>
+            <p>Groups and relationships where people are known, encouraged, and helped to become more like Jesus.</p>
+          </article>
+
+          <article class="card">
+            <h3>Community and culture</h3>
+            <p>We serve our neighbors in Davao City and share the good news of Jesus.</p>
+          </article>
+          <!-- /EDIT -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GIVE ================= -->
+    <section class="section section-dark" id="give" aria-labelledby="give-title">
+      <div class="container narrow">
+        <h2 id="give-title">Give</h2>
+        <p class="section-lede">We receive an offering during Sunday worship. Giving is always voluntary.</p>
+        <div class="give-note">
+          <p>For questions about giving or supporting the ministry, <a href="https://www.facebook.com/cgmidav/">message us on Facebook</a>.</p>
+          <p>We share giving details only through our official Facebook Page. We will never ask for your password or the code sent to your phone.</p>
+        </div>
+        <a class="btn btn-light give-cta" href="https://m.me/cgmidav">Message us about giving</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CONTACT / FOOTER ================= -->
+  <footer class="site-footer" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="logo.svg" alt="Christian Group Ministries Inc. Davao" width="144" height="144">
+          <h2 id="contact-title">Contact &amp; directions</h2>
+          <address>
+            <p>Katunggan Street, Bucana–Ecoland<br>Davao City, Philippines 8000</p>
+          </address>
+          <p>Sundays · 9:30 AM – 12:00 noon</p>
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=7.0478059%2C125.6020975">Get directions</a>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <nav aria-label="Footer">
+            <ul class="footer-links">
+              <li><a href="#visit">Visit</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#ministries">Ministries</a></li>
+              <li><a href="#give">Give</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div>
+          <h3>Connect with us</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.facebook.com/cgmidav/">Facebook Page</a></li>
+            <li><a href="https://m.me/cgmidav">Messenger: prayer requests &amp; questions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <p>© 2026 Christian Group Ministries Inc. Davao · <a href="#top">Back to top</a></p>
+        <p>This site collects no personal data and sets no cookies. Prayer requests sent through Messenger are handled with care and never published without your permission.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Progressive enhancement only: the menu works without this. */
+    (function () {
+      var menu = document.querySelector('.mobile-menu');
+      if (!menu) return;
+      var summary = menu.querySelector('summary');
+      menu.addEventListener('click', function (e) {
+        if (e.target.closest('a')) menu.open = false;
+      });
+      document.addEventListener('pointerdown', function (e) {
+        if (menu.open && !menu.contains(e.target)) menu.open = false;
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.open) {
+          menu.open = false;
+          if (summary) summary.focus();
+        }
+      });
+    })();
+
+    /* Highlights the nav link for the section in view (scrollspy). */
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      var byId = {};
+      Array.prototype.forEach.call(document.querySelectorAll('.site-nav a[href^="#"], .mobile-menu a[href^="#"]'), function (a) {
+        var id = a.hash.slice(1);
+        (byId[id] = byId[id] || []).push(a);
+      });
+      function clear() {
+        Array.prototype.forEach.call(document.querySelectorAll('[aria-current="location"]'), function (el) {
+          el.removeAttribute('aria-current');
+        });
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || !byId[entry.target.id]) return;
+          clear();
+          byId[entry.target.id].forEach(function (a) {
+            a.setAttribute('aria-current', 'location');
+          });
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      Object.keys(byId).forEach(function (id) {
+        var section = document.getElementById(id);
+        if (section) observer.observe(section);
+      });
+    })();
+  </script>
+</body>
+</html>
