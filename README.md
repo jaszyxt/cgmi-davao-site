@@ -2,6 +2,10 @@
 
 Single-page website for **Christian Group Ministries Inc. Davao** (CGMI Davao), a Christian church and ministry in Bucana–Ecoland, Davao City, Philippines.
 
+**Live:** https://cgmi-davao.jasperstudio.workers.dev (Cloudflare Workers static assets)
+
+- Source repository: https://github.com/jaszyxt/cgmi-davao-site
+
 - `index.html` — the entire site (HTML + CSS in one file, plus one tiny progressive-enhancement script for the mobile menu; no build step)
 - `logo.svg` — the official ministry logo, used in the header brand mark and the footer
 - `logo-preview.html` — a quick full-size preview of the logo
